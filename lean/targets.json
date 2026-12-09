@@ -24,6 +24,30 @@
           "value": "排除仅含上部件的分拆后，这一不等式确定了大于 15 的每个奇数上，哪一类禁止部件 1 的分拆数更多。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible weight is 17. Remark 10.2 reports equality at n = 9 and 11 and a Convention (A) margin of −1 at n = 15. Part 1 always excludes a partition. Pure upper partitions fail the lower witness condition. Pure lower partitions satisfy the separation implication and still obey lower distinctness and exclusion of 1. An odd weight can have a pure odd lower block, as in (17).",
+        "correspondence": {
+          "conclusion": "At every allowed weight, the cardinality for lower parity 1 is strictly less than the cardinality for lower parity 0. These are $q_{od}^{eu}(n)$ and $q_{ed}^{ou}(n)$, respectively.",
+          "correspondence": "The two Nat.Partition n subtypes use the same predicate at residues 0 and 1. Its membership test for 1 accounts for the non-unitary condition. The lower filter and Nodup account for lower multiplicities, the existential accounts for Convention (A), and the two universal membership binders enforce strict separation. Taking Nat.card of the subtypes and putting residue 1 on the left expresses the direction of (1.15). Remark 10.2 gives the equivalent odd-weight condition $B_{BW}(n)>p_o(n)-p_o(n-1)$ via (10.2).",
+          "definitions": "Section 1, pp. 1–3, supplies the definitions of partitions, parity classes, separation, distinctness, Convention (A), and the non-unitary restriction. Nat.Partition n represents multisets of positive parts summing to n. AlanaziOddConventionA.family selects a lower class by residue 0 (even) or 1 (odd), with the complementary residue forming the upper class. Nat.card counts the corresponding subtype.",
+          "hypotheses": "The weight satisfies Odd n and 15 < n. Each family excludes part 1, requires the lower class to be nonempty with distinct parts, allows repetitions in the upper class, and requires every lower part to be strictly smaller than every upper part. The upper class may be empty.",
+          "reviewer": "site-review-b7L_NXnqIcPH47tWXH0RR6GJi0FPqKnTKgJleJLdecw",
+          "scope": "The target covers the complete odd Convention (A) clause of Conjecture 10.1. Its even Convention (BW) clause (10.1) is a separate comparison for even n > 6. Theorem 1.12 gives the authors’ odd Convention (BW) result for odd n > 7.",
+          "source_statement": "The second clause of Conjecture 10.1 in §10, p. 18 of arXiv:2611.38934v1 reads “In Convention (A), inequality (1.15) holds for all odd n > 15.” Inequality (1.15) on p. 5 is $q_{ed}^{ou}(n)>q_{od}^{eu}(n)$, with Convention (A) applied as specified by the conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib.Combinatorics.Enumerative.Partition.Basic and Mathlib.SetTheory.Cardinal.Finite. It uses positive partition parts with total n, multiset filtering and membership, natural-number parity and order, and Nat.card for the finite subtypes. The proposed solution uses AlanaziOdd.published at TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "Every odd integer n > 15 lies in ℕ, the domain of the weight binder. Parts are positive naturals with total n. Modulo 2 gives the two parity classes, and the target instantiates the lower parity at 0 and 1.",
+        "evidence": {
+          "audit_sha256": "61d817d3a965fc106c2192ec8dd421190f2bfd05b3922bba6fa33c940317bafa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76d7b4db82df4e20217e8e05757bf81ef00559f88bb651b44260d11af650ec30"
+        },
+        "nonvacuity": "At each odd n > 15, (n − 2, 2) is a member of the lower-even family and (n) is a member of the lower-odd family. Both counts are therefore over inhabited finite subtypes at every allowed weight.",
+        "preparer": "site-publication-40d5b160ea5b95920d2a60695d2ea21d231e1785",
+        "reviewer": "site-review-b7L_NXnqIcPH47tWXH0RR6GJi0FPqKnTKgJleJLdecw",
+        "source_sha256": "772a52ae0d3d59e77ad94ff68d8dbf12b4e6c9d599e274bb2bc5d2e297f8ee63",
+        "target_digest": "7bded7abf46a87cc7a12f4a05dea724a4080e2f8de6ee997a9236c9bfe01d868"
+      },
       "source": {
         "authors": [
           "Abdulaziz M. Alanazi",
@@ -37,7 +61,7 @@
         "revision": "40d5b160ea5b95920d2a60695d2ea21d231e1785",
         "sha256": "772a52ae0d3d59e77ad94ff68d8dbf12b4e6c9d599e274bb2bc5d2e297f8ee63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7bded7abf46a87cc7a12f4a05dea724a4080e2f8de6ee997a9236c9bfe01d868"
     }
   }
