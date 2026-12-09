@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A part of size 2 can belong to a lower-even block. Every occurrence of a part of size 1 excludes that partition.",
+      "clause": "partition-and-no-ones",
+      "conclusion": "The two cardinalities count non-unitary partitions, as required by the paper’s q notation.",
+      "definitions": "Nat.Partition n supplies positive parts with total n. Its multiset of parts counts a partition once regardless of its presentation order.",
+      "dependencies": "Mathlib provides Nat.Partition n and the multiset parts field. The frozen predicate expresses the exclusion by multiset membership.",
+      "hypotheses": "Nonmembership of 1 is imposed in both subtypes. Other positive part sizes are subject to the parity, multiplicity and separation rules.",
+      "nonvacuity": "The partition (15, 2) of 17 contains no ones and belongs to the lower-even family under the other conditions.",
+      "quantifiers": "At each weight n the two subtypes range over the same Nat.Partition n, and their no-ones condition applies to every part.",
+      "scope_and_credit": "Section 1 on pp. 1 and 3 supplies the partition definition and non-unitary convention used by Alanazi, Kalita, Mahanta and Saikia.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton lower block satisfies distinctness. A repeated part of the lower parity violates it even if the upper block is empty.",
+      "clause": "parity-and-lower-multiplicity",
+      "conclusion": "Specialization to 0 gives the family counted by q_ed^ou. Specialization to 1 gives the family counted by q_od^eu.",
+      "definitions": "Residue 0 selects even lower parts and residue 1 selects odd lower parts. The complementary parity forms the upper block.",
+      "dependencies": "Multiset.filter preserves multiplicities, so Nodup applies to every occurrence within the lower class.",
+      "hypotheses": "The lower-parity filter must have no repeated entry and must contain a witness. There is no multiplicity bound on upper parts.",
+      "nonvacuity": "At weight 17 the lower-even family admits (5, 5, 5, 2) and the lower-odd family admits (6, 4, 4, 3).",
+      "quantifiers": "The filtered multiset uses the same lower parity for every part of each partition. The target specializes that parity to 0 and 1.",
+      "scope_and_credit": "Section 1 on pp. 1–2 defines the subscripts ed and od for the two lower blocks and the superscripts ou and eu for their upper blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separation condition is vacuous for an empty upper block. With both parities present it excludes any upper part below a lower part.",
+      "clause": "strict-separation",
+      "conclusion": "The order relation places the subscript class below the superscript class in each of the two families.",
+      "definitions": "At the two residues used here, natural subtraction 1 - parity gives 1 for an even lower block and 0 for an odd lower block.",
+      "dependencies": "Remainders modulo 2 exhaust the even and odd cases, so the pairwise test accounts for all parts of the two classes.",
+      "hypotheses": "Separation imposes a strict inequality for every pair formed by a lower part and an upper part.",
+      "nonvacuity": "At weight 17 the pair of parts 2 and 15 gives a valid lower-even order, while parts 13 and 4 violate the lower-odd order.",
+      "quantifiers": "The two membership binders range over every pair of parts and the parity implications select the lower and upper entries.",
+      "scope_and_credit": "Section 1 on p. 1 states the ordering of the parity classes. The same separation is used in both paper conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A partition of odd weight cannot be pure even. The lower-odd singleton (17) is allowed with an empty upper block.",
+      "clause": "convention-a-empty-upper-block",
+      "conclusion": "A pure upper partition fails the lower witness condition. A pure lower partition remains eligible under the other family conditions.",
+      "definitions": "Both lower classes in the target have subscripts that require a lower part under Convention (A). Their upper classes may be empty.",
+      "dependencies": "Section 1 on p. 2 specifies the lower witness rule and the exception for subscript eu. The target uses lower subscripts ed and od.",
+      "hypotheses": "Every member must have a lower part and still satisfy the no-ones and lower-distinctness conditions when its upper class is empty.",
+      "nonvacuity": "At every odd n above 15, (n) belongs to the lower-odd family and (n − 2, 2) belongs to the lower-even family.",
+      "quantifiers": "The existential quantifier requests a part from the lower class. The restriction on upper parts is a universal implication.",
+      "scope_and_credit": "Remark 10.2 on p. 18 accounts for the pure upper partitions removed when passing from Convention (BW) to Convention (A).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first weight in scope is 17. Remark 10.2 reports equality at 9 and 11 and a negative Convention (A) margin at 15.",
+      "clause": "odd-weight-strict-inequality",
+      "conclusion": "The lower-odd count is strictly less than the lower-even count, which is the same direction as q_ed^ou(n) greater than q_od^eu(n).",
+      "definitions": "Nat.card measures the finite subtype of partitions satisfying the family predicate, with parity 1 on the left and 0 on the right.",
+      "dependencies": "The cardinalities use Mathlib finite cardinality on subtypes of Nat.Partition n. The proposition contains no finite testing limit.",
+      "hypotheses": "Oddness and the strict lower bound are the only restrictions on the weight. The family definitions supply the membership restrictions.",
+      "nonvacuity": "The weight 17 meets the antecedents, and both subtypes have members at each allowed weight.",
+      "quantifiers": "The statement quantifies over all natural weights n with Odd n and 15 < n. Every integer in the requested range is a natural weight.",
+      "scope_and_credit": "This is the odd Convention (A) sentence of Conjecture 10.1 on p. 18, which imports the direction of (1.15) from p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper reports finite numerical checks and explains the failure at 15. The formal target keeps the strict threshold and the unbounded quantifier.",
+      "clause": "paper-attribution",
+      "conclusion": "The frozen proposition states the strict inequality requested by the four authors in the specified odd clause.",
+      "definitions": "The paper’s Section 1 defines both conventions. The frozen definitions use the non-unitary families and the lower witness rule of Convention (A).",
+      "dependencies": "Theorem 1.12 proves the odd Convention (BW) comparison and Remark 10.2 gives the correction identity. The formal proof cites AlanaziOdd.published.",
+      "hypotheses": "The cited conjecture specializes (1.15) to Convention (A) and the larger bound, as stated on p. 18.",
+      "nonvacuity": "The explicit odd range includes 17 and higher odd weights, so the cited clause asserts a comparison over actual partition families.",
+      "quantifiers": "The named clause asks for every odd n above 15. The preceding clause in the same conjecture addresses even n above 6.",
+      "scope_and_credit": "The authors of arXiv:2611.38934v1 receive conjecture credit. The TrureTuring declaration is the subsequent formal resolution of this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76d7b4db82df4e20217e8e05757bf81ef00559f88bb651b44260d11af650ec30",
+  "repository": "lean4human/L4H-20261209-123515-EE74-AlanaziOddConventionAPartitionParity",
+  "reviewer_operation": "site-review-b7L_NXnqIcPH47tWXH0RR6GJi0FPqKnTKgJleJLdecw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the two non-unitary Convention (A) families from Section 1 and the complete odd clause of Conjecture 10.1 on p. 18. The Lean target accounts for the partition universe, exclusion of 1, both parity classes, lower distinctness and existence, upper multiplicity and optional emptiness, strict separation, odd weights above 15, and the direction of (1.15). Equation (10.2) restates this comparison using the Convention (BW) margin and the pure upper-block correction. The even Convention (BW) clause (10.1) asks a separate comparison on a different range and is outside the stated odd clause. Theorem 1.12 is the authors’ Convention (BW) result. AlanaziOdd.published is the later complete formal proof of the odd Convention (A) clause.",
+  "source_digest": "772a52ae0d3d59e77ad94ff68d8dbf12b4e6c9d599e274bb2bc5d2e297f8ee63",
+  "target_id": "proposition"
+}
