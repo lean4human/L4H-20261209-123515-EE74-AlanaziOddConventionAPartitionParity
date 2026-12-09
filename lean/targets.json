@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123515-EE74-AlanaziOddConventionAPartitionParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q_{ed}^{ou}(n)$ count partitions of $n$ into a nonempty block of distinct even parts and a possibly empty block of odd parts that may repeat. Let $q_{od}^{eu}(n)$ count partitions of $n$ into a nonempty block of distinct odd parts and a possibly empty block of even parts that may repeat. In each family, the distinct parts form the lower block.\n\nProve that for every odd integer $n>15$,\n$$q_{ed}^{ou}(n)>q_{od}^{eu}(n).$$",
+          "title": "Alanazi et al. Conjecture 10.1 for odd weights in Convention (A)",
+          "value": "The inequality determines which non-unitary partition family is larger at every odd weight above 15 after pure upper-block partitions are excluded."
+        },
+        "zh": {
+          "statement": "设 $q_{ed}^{ou}(n)$ 计数满足以下条件的 $n$ 的分拆：非空的下部件块由互异偶数构成，可能为空的上部件块由可重复的奇数构成。设 $q_{od}^{eu}(n)$ 计数另一类分拆，其中非空的下部件块由互异奇数构成，可能为空的上部件块由可重复的偶数构成。\n\n证明对每个奇整数 $n>15$，\n$$q_{ed}^{ou}(n)>q_{od}^{eu}(n).$$",
+          "title": "Alanazi 等人的猜想 10.1（约定 (A) 下的奇数分拆）",
+          "value": "排除仅含上部件的分拆后，这一不等式确定了大于 15 的每个奇数上，哪一类禁止部件 1 的分拆数更多。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdulaziz M. Alanazi",
+          "Gitartha Kalita",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "Section 10, p. 18, Conjecture 10.1, the Convention (A) sentence referring to inequality (1.15).",
+        "path": "README.md",
+        "prior_credit": "Alanazi, Kalita, Mahanta, and Saikia establish the strict inequality for odd $n>7$ under Convention (BW) in Theorem 1.12. Their Remark 10.2 identifies the pure upper-block correction for the Convention (A) clause. TrureTuring’s fixed dossier and Blueprint index record AlanaziOdd.published as proving the full odd Convention (A) clause.\n\nAlanazi、Kalita、Mahanta 与 Saikia 在定理 1.12 中证明了约定 (BW) 下所有奇数 $n>7$ 的严格不等式。原文注 10.2 给出约定 (A) 子问所需的纯上部件修正项。TrureTuring 的固定题档与 Blueprint 索引登记 AlanaziOdd.published 为约定 (A) 奇数子问的完整证明。",
+        "revision": "40d5b160ea5b95920d2a60695d2ea21d231e1785",
+        "sha256": "772a52ae0d3d59e77ad94ff68d8dbf12b4e6c9d599e274bb2bc5d2e297f8ee63"
+      },
+      "state": "preparing",
+      "target_digest": "7bded7abf46a87cc7a12f4a05dea724a4080e2f8de6ee997a9236c9bfe01d868"
+    }
+  }
 }
